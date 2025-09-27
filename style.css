@@ -1,0 +1,116 @@
+/* ---------------- Body & Dark Mode ---------------- */
+body {
+    background: #f8f9fa;
+    color: #212529;
+    transition: background 0.3s, color 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.dark {
+    background: #121212;
+    color: #eee;
+}
+
+/* ---------------- Cards & Boxes ---------------- */
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* ---------------- Task Cards ---------------- */
+.task-card {
+    position: relative;
+    height: 100%;
+}
+
+.task-card.completed {
+    animation: pulse 0.5s;
+    border: 1px solid #28a745;
+    background-color: #e6f4ea;
+}
+
+.task-card .badge-low {
+    background-color: #28a745;
+    color: #fff;
+}
+.task-card .badge-medium {
+    background-color: #ffc107;
+    color: #212529;
+}
+.task-card .badge-high {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* ---------------- Progress Bars ---------------- */
+.progress {
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-bar {
+    text-align: center;
+    color: #fff;
+    font-weight: bold;
+    transition: width 0.5s;
+}
+
+/* ---------------- Buttons ---------------- */
+button {
+    transition: transform 0.2s;
+}
+button:hover {
+    transform: scale(1.05);
+}
+/* ---------------- Admin Charts Fix ---------------- */
+.chart-container {
+    position: relative;
+    height: 250px; /* fixed height */
+    width: 100%;
+}
+
+#adminUsers {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+
+/* ---------------- Media Queries (Mobile-Responsive) ---------------- */
+@media (max-width: 768px) {
+    .task-card {
+        margin-bottom: 15px;
+    }
+    .charts .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* TEMPORARY DEBUG CSS */
+#taskDate {
+    border: 3px solid red !important;
+    height: 50px !important;
+}
+
+/* --- FIX: FORCE SCROLLBAR VISIBILITY --- */
+body {
+    /* Ensures content that overflows is visible and creates a scrollbar */
+    overflow-y: scroll !important; 
+    /* Allows horizontal content to be seen if it overflows */
+    overflow-x: auto !important;
+    /* Ensures the body is not constrained to the screen size */
+    min-height: 101vh !important; 
+}
