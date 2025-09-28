@@ -42,7 +42,7 @@ function register() {
     
     setLS('users', users);
     alert('Registration successful! Login now.');
-    window.location = 'index.html';
+    window.location = './index.html';
 }
 
 function login() {
@@ -54,12 +54,12 @@ function login() {
     if (!user) return alert('Invalid username or password');
 
     localStorage.setItem('currentUser', u);
-    window.location = (user.role === 'admin' || u === 'admin') ? 'admin.html' : 'dashboard.html';
+    window.location = (user.role === 'admin' || u === 'admin') ? './admin.html' : './dashboard.html';
 }
 
 function logout() { 
     localStorage.removeItem('currentUser'); 
-    window.location = 'index.html'; 
+    window.location = './index.html'; 
 }
 
 // ---------------- Dark Mode ----------------
